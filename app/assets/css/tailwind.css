@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Meadow Blossom — pink & hijau berpadu + abu-putih bersih */
+:root {
+  --bg-canvas: #f8faf7;
+  --bg-surface: #eef1ee;
+  --border-subtle: #d7ddd7;
+  --text-primary: #1e221f;
+  --text-secondary: #5e6660;
+
+  /* Font stacks referenced by the `@theme inline` block above. */
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-geist-sans: var(--font-sans);
+  --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", monospace;
+  --font-mono: var(--font-geist-mono);
+
+  --meadow-green: #a8d878;
+  --moss-olive: #6d9c46;
+  --sakura-pink: #f7b4c8;
+  --berry-accent: #c83e6b;
+
+  --blend-gradient: linear-gradient(135deg, #a8d878 0%, #f7b4c8 100%);
+  --blend-surface: linear-gradient(
+    135deg,
+    color-mix(in srgb, #a8d878 22%, #f8faf7),
+    color-mix(in srgb, #f7b4c8 28%, #f8faf7)
+  );
+
+  --background: #f8faf7;
+  --foreground: #1e221f;
+  --card: #eef1ee;
+  --card-foreground: #1e221f;
+  --popover: #eef1ee;
+  --popover-foreground: #1e221f;
+  --primary: #6d9c46;
+  --primary-foreground: #f8faf7;
+  --secondary: color-mix(in srgb, #a8d878 22%, #f8faf7);
+  --secondary-foreground: #1e221f;
+  --muted: #eef1ee;
+  --muted-foreground: #5e6660;
+  --accent: color-mix(in srgb, #f7b4c8 28%, #f8faf7);
+  --accent-foreground: #1e221f;
+  --destructive: #c83e6b;
+  --border: #d7ddd7;
+  --input: #d7ddd7;
+  --ring: #6d9c46;
+  --chart-1: #a8d878;
+  --chart-2: #f7b4c8;
+  --chart-3: #6d9c46;
+  --chart-4: #c83e6b;
+  --chart-5: #5e6660;
+  --radius: 0.625rem;
+  --sidebar: #eef1ee;
+  --sidebar-foreground: #1e221f;
+  --sidebar-primary: #6d9c46;
+  --sidebar-primary-foreground: #f8faf7;
+  --sidebar-accent: color-mix(in srgb, #a8d878 22%, #f8faf7);
+  --sidebar-accent-foreground: #1e221f;
+  --sidebar-border: #d7ddd7;
+  --sidebar-ring: #6d9c46;
+}
+
+.dark {
+  --bg-canvas: #161917;
+  --bg-surface: #1e221f;
+  --border-subtle: #2e3531;
+  --text-primary: #f8faf7;
+  --text-secondary: #a8b0ab;
+
+  --meadow-green: #a8d878;
+  --moss-olive: #6d9c46;
+  --sakura-pink: #f7b4c8;
+  --berry-accent: #e06a90;
+
+  --blend-gradient: linear-gradient(135deg, #6d9c46 0%, #c83e6b 100%);
+  --blend-surface: linear-gradient(
+    135deg,
+    color-mix(in srgb, #a8d878 14%, #161917),
+    color-mix(in srgb, #f7b4c8 16%, #161917)
+  );
+
+  --background: #161917;
+  --foreground: #f8faf7;
+  --card: #1e221f;
+  --card-foreground: #f8faf7;
+  --popover: #1e221f;
+  --popover-foreground: #f8faf7;
+  --primary: #a8d878;
+  --primary-foreground: #1e221f;
+  --secondary: color-mix(in srgb, #a8d878 16%, #161917);
+  --secondary-foreground: #f8faf7;
+  --muted: #1e221f;
+  --muted-foreground: #a8b0ab;
+  --accent: color-mix(in srgb, #f7b4c8 18%, #161917);
+  --accent-foreground: #f8faf7;
+  --destructive: #e06a90;
+  --border: #2e3531;
+  --input: #3a423d;
+  --ring: #a8d878;
+  --chart-1: #a8d878;
+  --chart-2: #f7b4c8;
+  --chart-3: #6d9c46;
+  --chart-4: #c83e6b;
+  --chart-5: #a8b0ab;
+  --sidebar: #1e221f;
+  --sidebar-foreground: #f8faf7;
+  --sidebar-primary: #a8d878;
+  --sidebar-primary-foreground: #1e221f;
+  --sidebar-accent: color-mix(in srgb, #a8d878 16%, #161917);
+  --sidebar-accent-foreground: #f8faf7;
+  --sidebar-border: #2e3531;
+  --sidebar-ring: #a8d878;
+}
+
+@utility bg-blend-gradient {
+  background-image: var(--blend-gradient);
+}
+
+@utility bg-blend-surface {
+  background-image: var(--blend-surface);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Film-grain texture for the album page */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
