@@ -34,10 +34,7 @@ function toBase64Url(bytes: Uint8Array) {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
 
-  return btoa(binary)
-    .replace(/\+/g, "-")
-    .replace(/\//g, "_")
-    .replace(/=+$/, "");
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
 function fromBase64Url(value: string) {
@@ -57,7 +54,7 @@ async function importKey() {
     encoder.encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
-    ["sign", "verify"]
+    ["sign", "verify"],
   );
 }
 
@@ -66,18 +63,12 @@ export async function signSession(expiresAt: number) {
   if (!key) return null;
 
   const payload = toBase64Url(encoder.encode(JSON.stringify({ exp: expiresAt })));
-  const signature = await crypto.subtle.sign(
-    "HMAC",
-    key,
-    encoder.encode(payload)
-  );
+  const signature = await crypto.subtle.sign("HMAC", key, encoder.encode(payload));
 
   return `${payload}.${toBase64Url(new Uint8Array(signature))}`;
 }
 
-export async function verifySession(
-  value: string | null | undefined
-): Promise<Session | null> {
+export async function verifySession(value: string | null | undefined): Promise<Session | null> {
   if (!value) return null;
 
   const [payload, signature, ...rest] = value.split(".");
@@ -91,7 +82,7 @@ export async function verifySession(
       "HMAC",
       key,
       fromBase64Url(signature),
-      encoder.encode(payload)
+      encoder.encode(payload),
     );
     if (!valid) return null;
 

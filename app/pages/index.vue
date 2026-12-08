@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import type { GalleryPhoto } from "#shared/types/gallery";
-import {
-  formatDate,
-  formatNumber,
-  formatShortDate,
-} from "#shared/utils/i18n";
+import { formatDate, formatNumber, formatShortDate } from "#shared/utils/i18n";
 
 const { locale, t } = useDictionary();
 
@@ -28,9 +24,8 @@ function formatName(name: string, untitled: string) {
   return name.replace(/[_-]+/g, " ").trim() || untitled;
 }
 
-const { data } = await useAsyncData<{ resources: GalleryPhoto[] }>(
-  "gallery",
-  () => $fetch("/api/gallery"),
+const { data } = await useAsyncData<{ resources: GalleryPhoto[] }>("gallery", () =>
+  $fetch("/api/gallery"),
 );
 
 const photos = computed(() => data.value?.resources ?? []);
@@ -50,20 +45,15 @@ const latest = computed(() =>
 const story = computed(() =>
   t.value.gallery.storyInFrames(String(earliest.value?.getFullYear() ?? "—")),
 );
-const photoCount = computed(() =>
-  formatNumber(count.value, locale.value).padStart(2, "0"),
-);
+const photoCount = computed(() => formatNumber(count.value, locale.value).padStart(2, "0"));
 const countLabel = computed(
   () =>
     `${formatNumber(count.value, locale.value)} ${
       count.value === 1 ? t.value.gallery.frameOne : t.value.gallery.frameMany
     }`,
 );
-const latestLabel = computed(
-  () =>
-    latest.value
-      ? (formatShortDate(latest.value, locale.value) ?? t.value.gallery.undated)
-      : "—",
+const latestLabel = computed(() =>
+  latest.value ? (formatShortDate(latest.value, locale.value) ?? t.value.gallery.undated) : "—",
 );
 
 useSeoMeta({
@@ -78,9 +68,7 @@ useSeoMeta({
 });
 
 useHead({
-  meta: [
-    { name: "keywords", content: t.value.gallery.metadataKeywords.join(", ") },
-  ],
+  meta: [{ name: "keywords", content: t.value.gallery.metadataKeywords.join(", ") }],
 });
 </script>
 
@@ -103,9 +91,7 @@ useHead({
       <div
         class="absolute -top-24 -right-40 size-[34rem] rounded-full border border-[#a8d878]/45"
       />
-      <div
-        class="absolute -top-8 -right-24 size-[22rem] rounded-full border border-[#c83e6b]/20"
-      />
+      <div class="absolute -top-8 -right-24 size-[22rem] rounded-full border border-[#c83e6b]/20" />
       <div
         class="absolute top-[38rem] -left-24 size-[28rem] rounded-full border border-[#a8d878]/35"
       />
@@ -147,12 +133,7 @@ useHead({
             </span>
           </h1>
 
-          <svg
-            aria-hidden
-            viewBox="0 0 320 16"
-            fill="none"
-            class="mt-4 h-3 w-56 sm:w-64"
-          >
+          <svg aria-hidden viewBox="0 0 320 16" fill="none" class="mt-4 h-3 w-56 sm:w-64">
             <defs>
               <linearGradient id="squiggle" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#a8d878" />
@@ -168,9 +149,7 @@ useHead({
             />
           </svg>
 
-          <p
-            class="mt-7 max-w-md text-pretty text-sm leading-relaxed text-[#5e6660] sm:text-base"
-          >
+          <p class="mt-7 max-w-md text-pretty text-sm leading-relaxed text-[#5e6660] sm:text-base">
             {{ t.gallery.intro }}
           </p>
         </div>
@@ -226,9 +205,7 @@ useHead({
         <span class="font-mono text-[10px] tracking-[0.3em] uppercase text-[#5e6660]">
           {{ t.gallery.collection }}
         </span>
-        <span
-          class="h-px flex-1 bg-gradient-to-r from-[#a8d878] via-[#d7ddd7] to-[#f7b4c8]"
-        />
+        <span class="h-px flex-1 bg-gradient-to-r from-[#a8d878] via-[#d7ddd7] to-[#f7b4c8]" />
         <span class="font-mono text-[10px] tracking-[0.3em] uppercase text-[#5e6660]">
           {{ countLabel }}
         </span>
@@ -288,7 +265,9 @@ useHead({
               >
                 <ImageFrame
                   :src="img.secure_url || img.url"
-                  :alt="t.gallery.memoryAlt(formatDate(img.created_at, locale) ?? t.gallery.undated)"
+                  :alt="
+                    t.gallery.memoryAlt(formatDate(img.created_at, locale) ?? t.gallery.undated)
+                  "
                   class="h-full w-full saturate-[0.9] transition-all duration-500 group-hover:saturate-100"
                 />
               </div>
@@ -321,7 +300,9 @@ useHead({
       <footer
         class="mt-20 flex flex-col items-center gap-4 border-t border-[#d7ddd7] pt-8 text-center"
       >
-        <span class="bg-blend-gradient inline-flex size-6 items-center justify-center text-[#1e221f]">
+        <span
+          class="bg-blend-gradient inline-flex size-6 items-center justify-center text-[#1e221f]"
+        >
           ✳
         </span>
         <p class="font-serif text-2xl italic text-[#1e221f]">

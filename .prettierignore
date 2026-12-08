@@ -1,0 +1,19 @@
+# Dependencies & build output
+node_modules
+.nuxt
+.output
+.nitro
+.cache
+.data
+dist
+bun.lock
+
+# Generated shadcn/ui components — do not modify
+app/components/ui
+
+# Binary / generated assets
+public
+*.svg
+*.png
+*.jpg
+*.ico

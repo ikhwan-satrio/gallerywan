@@ -6,8 +6,7 @@ const en = {
     volume: "Volume 01 · The collection",
     titleLead: "Our",
     titleAccent: "Memories",
-    intro:
-      "The small, ordinary days we never want to forget — kept here, one frame at a time.",
+    intro: "The small, ordinary days we never want to forget — kept here, one frame at a time.",
     photographs: "Photographs",
     firstFrame: "First frame",
     latestFrame: "Latest frame",
@@ -53,17 +52,12 @@ const en = {
     errorConfig: "Login is not configured yet.",
     errorSession: "Could not create a session.",
     configTitle: "Login is not configured yet.",
-    configBody:
-      "Set ALBUM_PASSWORD and AUTH_SECRET in your secret profile, then restart the app.",
+    configBody: "Set ALBUM_PASSWORD and AUTH_SECRET in your secret profile, then restart the app.",
     seeAlbum: "Just looking? See the album",
     metadataTitle: "Private Entrance — Unlock Our Memories",
     metadataDescription:
       "A secret door into our little archive. Enter our word and return to the moments we love.",
-    metadataKeywords: [
-      "private album login",
-      "secret photo archive",
-      "unlock memories",
-    ],
+    metadataKeywords: ["private album login", "secret photo archive", "unlock memories"],
   },
   upload: {
     metadataTitle: "Add a Memory — Grow Our Love Story",
@@ -112,8 +106,7 @@ const id: Dictionary = {
     volume: "Volume 01 · Koleksi",
     titleLead: "Kenangan",
     titleAccent: "Kita",
-    intro:
-      "Hari-hari kecil yang biasa kita lalui — disimpan di sini, satu bingkai setiap kali.",
+    intro: "Hari-hari kecil yang biasa kita lalui — disimpan di sini, satu bingkai setiap kali.",
     photographs: "Foto",
     firstFrame: "Bingkai pertama",
     latestFrame: "Bingkai terbaru",
@@ -159,17 +152,12 @@ const id: Dictionary = {
     errorConfig: "Login belum dikonfigurasi.",
     errorSession: "Tidak bisa membuat sesi.",
     configTitle: "Login belum dikonfigurasi.",
-    configBody:
-      "Setel ALBUM_PASSWORD dan AUTH_SECRET di secret profile, lalu restart aplikasi.",
+    configBody: "Setel ALBUM_PASSWORD dan AUTH_SECRET di secret profile, lalu restart aplikasi.",
     seeAlbum: "Cuma mau lihat? Buka album",
     metadataTitle: "Pintu Pribadi — Buka Kenangan Kita",
     metadataDescription:
       "Pintu rahasia menuju arsip kecil kita. Masukkan kata kita, dan kembali ke momen yang kita cintai.",
-    metadataKeywords: [
-      "login album pribadi",
-      "arsip foto rahasia",
-      "buka kenangan",
-    ],
+    metadataKeywords: ["login album pribadi", "arsip foto rahasia", "buka kenangan"],
   },
   upload: {
     metadataTitle: "Tambah Kenangan — Tumbuhkan Cerita Cinta Kita",

@@ -77,9 +77,7 @@ useSeoMeta({
 });
 
 useHead({
-  meta: [
-    { name: "keywords", content: t.value.upload.metadataKeywords.join(", ") },
-  ],
+  meta: [{ name: "keywords", content: t.value.upload.metadataKeywords.join(", ") }],
 });
 </script>
 
@@ -93,9 +91,7 @@ useHead({
     />
 
     <div aria-hidden class="pointer-events-none absolute inset-0 overflow-hidden">
-      <div
-        class="absolute -top-32 -left-40 size-[30rem] rounded-full border border-[#a8d878]/45"
-      />
+      <div class="absolute -top-32 -left-40 size-[30rem] rounded-full border border-[#a8d878]/45" />
       <div
         class="absolute -right-32 -bottom-40 size-[32rem] rounded-full border border-[#c83e6b]/20"
       />
@@ -129,9 +125,7 @@ useHead({
         <span>{{ t.upload.nextMemory }}</span>
       </div>
 
-      <h1
-        class="font-serif text-4xl leading-[0.95] tracking-[-0.03em] sm:text-5xl"
-      >
+      <h1 class="font-serif text-4xl leading-[0.95] tracking-[-0.03em] sm:text-5xl">
         {{ t.upload.titleLead }}
         <span
           class="bg-gradient-to-r from-[#6d9c46] via-[#c83e6b] to-[#f7b4c8] bg-clip-text italic text-transparent"

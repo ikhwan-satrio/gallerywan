@@ -50,9 +50,7 @@ useSeoMeta({
 });
 
 useHead({
-  meta: [
-    { name: "keywords", content: t.value.login.metadataKeywords.join(", ") },
-  ],
+  meta: [{ name: "keywords", content: t.value.login.metadataKeywords.join(", ") }],
 });
 </script>
 
@@ -66,9 +64,7 @@ useHead({
     />
 
     <div aria-hidden class="pointer-events-none absolute inset-0 overflow-hidden">
-      <div
-        class="absolute -top-32 -left-40 size-[30rem] rounded-full border border-[#a8d878]/45"
-      />
+      <div class="absolute -top-32 -left-40 size-[30rem] rounded-full border border-[#a8d878]/45" />
       <div
         class="absolute -right-32 -bottom-40 size-[32rem] rounded-full border border-[#c83e6b]/20"
       />
