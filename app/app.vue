@@ -24,6 +24,7 @@ useHead({
     {
       name: "keywords",
       content: [
+        "kenangan ikhwan",
         "private photo album",
         "couple memories",
         "love story archive",
