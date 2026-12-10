@@ -13,10 +13,6 @@ export default defineNuxtConfig({
     "@nuxt/eslint",
   ],
   vite: { plugins: [tailwindcss()] },
-  site: {
-    url: process.env.NUXT_PUBLIC_SITE_URL || "https://our-memories.example",
-    name: "Our Memories",
-  },
   runtimeConfig: {
     cloudinaryCloudName:
       process.env.CLOUDINARY_CLOUD_NAME || process.env.VITE_PUBLIC_CLOUDINARY_CLOUD_NAME || "",
