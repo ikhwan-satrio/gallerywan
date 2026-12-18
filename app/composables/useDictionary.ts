@@ -8,10 +8,6 @@ import {
 
 export type { Dictionary, Language };
 
-/**
- * Reads the request `accept-language` header once (SSR) and keeps it for the
- * whole session so the markup and the hydrated client always agree.
- */
 export function useDictionary() {
   const locale = useState<string>("dictionary-locale", () =>
     resolveLocale(

@@ -3,7 +3,7 @@ import type { UploadApiResponse } from "cloudinary";
 import { z } from "zod";
 import { SESSION_COOKIE, verifySession } from "../lib/auth";
 
-const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2 MB
+const MAX_FILE_SIZE = 2 * 1024 * 1024;
 
 const fileSchema = z
   .instanceof(File)

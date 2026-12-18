@@ -1,5 +1,5 @@
 export const SESSION_COOKIE = "album_session";
-export const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+export const SESSION_MAX_AGE = 60 * 60 * 24 * 30;
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();

@@ -16,17 +16,7 @@ function reveal() {
 }
 
 onMounted(() => {
-  const el = image.value;
-  if (!el) return;
-
-  // Cached images (or failed ones) can fire before Vue attaches its listener.
-  if (el.complete) {
-    reveal();
-    return;
-  }
-
-  el.addEventListener("load", reveal, { once: true });
-  el.addEventListener("error", reveal, { once: true });
+  if (image.value?.complete) reveal();
 });
 </script>
 
@@ -40,8 +30,8 @@ onMounted(() => {
       decoding="async"
       :class="
         cn(
-          'h-full w-full object-cover duration-700 ease-in-out transition-all group-hover:scale-[1.03]',
-          loaded ? 'scale-100 blur-0 grayscale-0' : 'scale-105 blur-2xl grayscale',
+          'h-full w-full object-cover opacity-0 transition-opacity duration-500 motion-reduce:transition-none',
+          loaded && 'opacity-100',
         )
       "
       @load="reveal"
